@@ -2,6 +2,8 @@
 
 A starter for Expo games on the `@tastic` packages, for iOS, Android and the web. It has two small sample games to copy from, and everything around them: a home screen, setup screens, players, stats, achievements, settings and How to Play cards. For an app that isn't a game, start from [Rific-Starter](https://github.com/jayrdeaton/Rific-Starter).
 
+**Live demo:** [tastic.jaydeaton.com](https://tastic.jaydeaton.com), the web build of this app, with both games to play. Rally takes the mouse or keys on a computer, and touch on a phone.
+
 ## The Sample Games
 
 - **Lights** (`src/games/lights`): one player, no clock. Press a light and it flips with its neighbors; turn them all off. Built from plain views and [`@tastic/grid`](https://github.com/jayrdeaton/React-Native-Game-Grid).
