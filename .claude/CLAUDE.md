@@ -43,6 +43,10 @@ They're here to be read and copied, so each shows one kind of game and no more:
 - **The starter's name** is only ever written `Tastic Starter`, `TasticStarter`, `Tastic-Starter`, `tastic-starter` or `tasticstarter`, the forms `jrd expo new` replaces. The wordmark's two words in `src/pack.ts` aren't replaced; the README says so.
 - **No EAS project in `app.json`, on purpose**, so a new game can't send a build or an update to this one's. `eas init` adds the game's own.
 
+## Web deploy
+
+The web build's home is `tastic.jaydeaton.com`, set up on 2026-12-29 the way Rific-Starter's is: the Vercel project `tastic-starter` on the `jaydeaton` team (not `infinite-token`, where the games live), with no Git link. A `v*` tag runs `.github/workflows/deploy.yml`, which needs the `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` repo secrets. Release with `jrd ship release <bump>`, never `vercel deploy --prod` from this Mac. A game made from this one needs its own Vercel project and secrets.
+
 ## Checking it in a browser
 
 - Sound starts off in development and on the web. Leave it off unless sound is what's being checked.
