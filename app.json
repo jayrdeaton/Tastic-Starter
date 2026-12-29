@@ -2,7 +2,7 @@
   "expo": {
     "name": "Tastic Starter",
     "slug": "TasticStarter",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "scheme": "tasticstarter",
     "description": "A starter for Expo games on the @tastic packages",
     "orientation": "portrait",
