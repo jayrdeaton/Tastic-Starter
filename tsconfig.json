@@ -1,0 +1,9 @@
+{
+  "extends": "@infinitetoken/tsconfig/expo",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx"]
+}

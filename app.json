@@ -1,0 +1,88 @@
+{
+  "expo": {
+    "name": "Tastic Starter",
+    "slug": "TasticStarter",
+    "version": "0.1.0",
+    "scheme": "tasticstarter",
+    "description": "A starter for Expo games on the @tastic packages",
+    "orientation": "portrait",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "icon": "./assets/images/icon-dark.png",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.infinitetoken.TasticStarter",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "UISupportedInterfaceOrientations": [
+          "UIInterfaceOrientationPortrait"
+        ],
+        "UIViewControllerBasedStatusBarAppearance": true
+      },
+      "icon": {
+        "dark": "./assets/images/icon-dark.png",
+        "light": "./assets/images/icon-light.png"
+      },
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.com.infinitetoken.tastic"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.infinitetoken.tasticstarter",
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.ACTIVITY_RECOGNITION"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/splash-dark.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-light.png",
+          "imageWidth": 200,
+          "backgroundColor": "#FAFAFA",
+          "dark": {
+            "image": "./assets/images/splash-dark.png",
+            "backgroundColor": "#050505"
+          }
+        }
+      ],
+      "expo-asset",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      "@tastic/edge-guard",
+      "./plugins/withOptionalFeatures"
+    ],
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "extra": {
+      "router": {}
+    },
+    "owner": "jayrdeaton"
+  }
+}
