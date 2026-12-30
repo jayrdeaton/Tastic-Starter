@@ -4,6 +4,7 @@ import { release } from '@/constants/release'
 import { lights } from '@/games/lights'
 import { rally } from '@/games/rally'
 import { HeroTitle } from '@/hero/HeroTitle'
+import { packSettingsReducer, PackSettingsSections } from '@/shared/packSettings'
 
 // The pack: its identity and its games, in Home's order. Everything else (Home, the setup screens, profiles, stats, achievements,
 // Settings, How to Play) is @tastic/shell's, which reads what it needs from here.
@@ -20,6 +21,9 @@ export const pack: PackDefinition = {
   HeroTitle,
   // Every game opens a setup screen, which starts with seat 1's button
   homePlayerPicker: false,
+  // Its own rows in Settings, and the store key they're saved under
+  SettingsSections: PackSettingsSections,
+  reducers: { packSettings: packSettingsReducer },
   // Its web pages in search results and link previews
   seo: {
     description: 'A starter for Expo games on the @tastic packages, with two small sample games to copy from.'

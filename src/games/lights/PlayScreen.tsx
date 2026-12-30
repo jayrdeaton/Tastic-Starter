@@ -7,6 +7,7 @@ import { Text } from 'react-native-paper'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useDispatch } from 'react-redux'
 
+import { usePackSettings } from '@/shared/packSettings'
 import { ResultCard } from '@/shared/ResultCard'
 import { useScreenColor } from '@/shared/useScreenColor'
 
@@ -35,6 +36,7 @@ export default function PlayScreen() {
   const playWin = useGatedAudioPool(WIN)
   // What the setup screen was left at, or the defaults for a link straight here
   const { size, scramble } = useActiveRound('lights', DEFAULT_SETTINGS).settings
+  const { showScore } = usePackSettings()
   const [state, setState] = useState(() => deal(size, scramble))
   const [settingsOpen, setSettingsOpen] = useState(false)
   // How to Play is over the first board, and again when it's replayed from Settings
@@ -64,9 +66,11 @@ export default function PlayScreen() {
 
   return (
     <View style={[styles.screen, { backgroundColor: screenColor, paddingBottom: bottom }]}>
-      <Text variant='titleMedium' style={[styles.moves, { color: colors.onSurfaceVariant, top: top + 20 }]}>
-        {moves}
-      </Text>
+      {showScore && (
+        <Text variant='titleMedium' style={[styles.moves, { color: colors.onSurfaceVariant, top: top + 20 }]}>
+          {moves}
+        </Text>
+      )}
       <View style={[styles.board, { height: board, width: board }]}>
         {state.lit.map((on, i) => (
           <Light key={i} on={on} size={light} label={`Row ${Math.floor(i / size) + 1}, column ${(i % size) + 1}`} onPress={() => onPress(i)} />

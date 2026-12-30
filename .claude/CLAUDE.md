@@ -24,6 +24,7 @@ npm start            # dev server; .claude/launch.json runs the web one on 8132
 - `src/pack.ts` is the registry: the pack's name, wordmark, seat colors, games and store. `@tastic/shell` draws every screen but the play screens from it, so a screen that looks wrong is usually the shell's to fix (`~/Developer/React-Native-Game-Shell`), not this app's.
 - `src/games/<id>/` is one game, handed over as a `GameDefinition` from its `index.ts`. **A game never imports another game, and `src/shared`, `src/hero`, `src/constants` and `src/demos` never import any.** `eslint.config.cjs` enforces both, reading the game folders from disk, so a new game is covered without a change.
 - `src/demos` holds the package demos and `src/app/demos` only their routes, so a new game deletes both folders and the `DemosLink` in `src/hero/HeroTitle.tsx`. Nothing else may come to depend on them.
+- `src/shared/packSettings.tsx` is the sample of a setting for the whole pack (Show Score): a `createSettingsSlice` slice saved as `packSettings`, and its rows in Settings, handed to the shell in `src/pack.ts`. A game's own options stay in its `settings.ts` and on its setup screen.
 - Engines (`engine.ts`, `cpu.ts`) are plain functions with no React, and are what the tests cover. Random numbers are passed in, so tests can fix them.
 
 ## The two samples

@@ -7,6 +7,7 @@ import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useDispatch } from 'react-redux'
 
+import { usePackSettings } from '@/shared/packSettings'
 import { ResultCard } from '@/shared/ResultCard'
 import { useScreenColor } from '@/shared/useScreenColor'
 
@@ -30,6 +31,7 @@ export default function PlayScreen() {
   // What the setup screen was left at, or the defaults against the CPU for a link straight here
   const { mode, settings } = useActiveRound('rally', DEFAULT_SETTINGS)
   const seats = useMemo(() => humanSeatsFor(mode), [mode])
+  const { showScore } = usePackSettings()
   const cpuLevel = mode === 'vsCpu' ? settings.cpuLevel : null
 
   // Everything that holds the match: Settings, Quit Match?, the app going to the background, and the How to Play cards
@@ -76,12 +78,12 @@ export default function PlayScreen() {
       <View style={StyleSheet.absoluteFill}>
         {seats.length === 2 && (
           <PaddleZone enabled={!paused && winner === null} followsMouse={false} onSlide={(x) => slide(2, x)} label={zoneLabel(2)}>
-            <Score seat={2} value={scores[2]} color={seatColors[2]} turned={faceToFace} />
+            {showScore && <Score seat={2} value={scores[2]} color={seatColors[2]} turned={faceToFace} />}
           </PaddleZone>
         )}
         <PaddleZone enabled={!paused && winner === null} followsMouse={atComputer && seats.length === 1} onSlide={(x) => slide(1, x)} label={zoneLabel(1)}>
-          {seats.length === 1 && <Score seat={2} value={scores[2]} color={seatColors[2]} />}
-          <Score seat={1} value={scores[1]} color={seatColors[1]} />
+          {showScore && seats.length === 1 && <Score seat={2} value={scores[2]} color={seatColors[2]} />}
+          {showScore && <Score seat={1} value={scores[1]} color={seatColors[1]} />}
         </PaddleZone>
       </View>
       {winner && <ResultCard icon='trophy-outline' title={`${nameOf(winner)} Wins`} color={seatColors[winner]} lines={[`${scores[1]} to ${scores[2]}`, `Longest rally: ${longestRally}`]} againLabel='Play Again' onAgain={restart} />}

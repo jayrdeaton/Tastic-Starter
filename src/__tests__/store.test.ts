@@ -31,7 +31,7 @@ async function launch(items: Record<string, string>) {
 
 // Every key saved in the root entry. Never rename one or change the prefix once the pack ships: every player would
 // start over. The shell's own keys, and each game's.
-const SAVED_KEYS = ['appSettings', 'haptic', 'keepAwake', 'lightsAchievements', 'lightsControls', 'lightsGuide', 'lightsSettings', 'opponent', 'profileSelection', 'profiles', 'rallyAchievements', 'rallyControls', 'rallyGuide', 'rallySettings', 'seatColors', 'sound', 'theme']
+const SAVED_KEYS = ['appSettings', 'haptic', 'keepAwake', 'lightsAchievements', 'lightsControls', 'lightsGuide', 'lightsSettings', 'opponent', 'packSettings', 'profileSelection', 'profiles', 'rallyAchievements', 'rallyControls', 'rallyGuide', 'rallySettings', 'seatColors', 'sound', 'theme']
 
 // On the web every Tastic game can share one site's localStorage, where redux-persist's default prefix
 // would make this pack's state the same persist:root every game writes.

@@ -1,11 +1,11 @@
 import { ACHIEVEMENT_CATALOG as LIGHTS } from '@/games/lights/stats'
 import { ACHIEVEMENT_CATALOG as RALLY } from '@/games/rally/stats'
-import { games } from '@/pack'
+import { games, pack } from '@/pack'
 
 describe('the games', () => {
-  it('each have their own id and store keys', () => {
+  it("each have their own id and store keys, apart from the pack's", () => {
     const ids = games.map(({ id }) => id)
-    const keys = games.flatMap(({ reducers }) => Object.keys(reducers))
+    const keys = [...Object.keys(pack.reducers ?? {}), ...games.flatMap(({ reducers }) => Object.keys(reducers))]
     expect(new Set(ids).size).toBe(ids.length)
     expect(new Set(keys).size).toBe(keys.length)
   })
