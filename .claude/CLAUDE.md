@@ -38,7 +38,7 @@ They're here to be read and copied, so each shows one kind of game and no more:
 
 ## Rules that break things quietly
 
-- **Skia on the web.** CanvasKit loads after the page, so nothing the web loads at startup may import `@shopify/react-native-skia`. A Skia component gets a host pair: `CourtHost.tsx` for native, `CourtHost.web.tsx` through `lazySkia` (`@tastic/hud/skia`).
+- **Skia on the web.** CanvasKit loads after the page, so nothing the web loads at startup may import `@shopify/react-native-skia`. A Skia component gets a host pair: `CourtHost.tsx` for native, `CourtHost.web.tsx` through `lazySkia` (`@rific/skia`).
 - **Saved names.** The `keyPrefix`, each game's store keys and achievement ids are saved on players' devices. `store.test.ts` pins them. A new game renames them before its first release, never after.
 - **Stats.** `addFor` (`src/shared/stats.ts`) counts a game once for the device and once for each profile that played. The device's bucket counts every game, with or without a profile.
 - **Don't mount a React Native `StatusBar`.** The shell sets it per screen (`UIViewControllerBasedStatusBarAppearance` is on).
@@ -59,3 +59,5 @@ The web build's home is `tastic.jaydeaton.com`, set up on 2026-12-29 the way Rif
 ## State (2026-12-30)
 
 Checked in the browser pane at 375x812 and 1100x800, light and dark: both games start to finish against their result cards, two people at Rally on the keys, the quit dialog holding the match, stats and a static export. On 2026-12-30 a debug build ran on the `iPhone` simulator (Home, Settings, Rally against the CPU). Not run on Android yet.
+
+The package round reached it the same day (`../React-Native-Hud/TODO.md`): dialogs and `lazySkia` come from `@rific/dialogs` and `@rific/skia`, the map's page went to Rific-Starter with its new name, and hud's demo shows two color pickers open at once. Checked again on the web, both sizes and both modes: the pages that changed, and Rally through its quit question to its result card.

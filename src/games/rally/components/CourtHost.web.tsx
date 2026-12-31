@@ -1,4 +1,4 @@
-import { lazySkia } from '@tastic/hud/skia'
+import { lazySkia } from '@rific/skia'
 
 import type { CourtProps } from './Court'
 

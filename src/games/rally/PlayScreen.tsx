@@ -1,6 +1,7 @@
 import { useAutoPaperTheme } from '@rific/auto-paper'
+import { ConfirmDialog } from '@rific/dialogs'
 import { useBackgroundPause } from '@tastic/core'
-import { ConfirmDialog, useQuitConfirmation } from '@tastic/hud'
+import { useQuitConfirmation } from '@tastic/hud'
 import { humanSeatsFor, liveplayActions, MatchChips, safeBack, type Seat, SettingsDialog, useActiveRound, useAtComputer, useBackBlock, useGuideCovering, useProfiles } from '@tastic/shell'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'

@@ -25,8 +25,8 @@ export const INSTALLED: readonly PackageEntry[] = [
     title: 'Core',
     icon: 'cube-outline',
     summary: 'The foundation: vectors, a game loop and pausing in the background',
-    about: 'What every other @tastic package builds on. Small pieces with no opinion about your game: 2D vectors, a loop that copes with dropped frames, and what kind of device it is running on.',
-    features: ['Vec2 with add, subtract, scale, distance, dot and normalize', 'useGameLoop, once a frame, with a time step that never jumps', 'A fixed simulation step, on the JS or the UI thread', 'useBackgroundPause, which holds a match until the player is back', 'Touch or computer, and face to face or side by side', 'A math-only entry with no imports, @tastic/core/math'],
+    about: 'What every other @tastic package builds on. Small pieces with no opinion about your game: 2D vectors, a loop that copes with dropped frames, and which way two players are facing.',
+    features: ['Vec2 with add, subtract, scale, distance, dot and normalize', 'useGameLoop, once a frame, with a time step that never jumps', 'A fixed simulation step, on the JS or the UI thread', 'useBackgroundPause, which holds a match until the player is back', 'Face to face or side by side, from the shape of the window', 'A math-only entry with no imports, @tastic/core/math'],
     usage: `import { useGameLoop } from '@tastic/core'
 
 // dt is 1 for one frame at 60 a second, so speed is the same on every screen
@@ -94,22 +94,16 @@ const steps = distanceToNearestTarget({ x: 0, y: 0 }, grid, walls, new Set(['5,5
     name: 'hud',
     title: 'HUD',
     icon: 'view-dashboard-outline',
-    summary: 'Dialogs, menus, pickers and gauges for a shared screen',
+    summary: 'Menus, pickers, dials and ready buttons for a shared screen',
     about: "The controls around a game. Menus open in place instead of over the whole screen, so one player's open menu never stops the other.",
-    features: ["Menus and color pickers that stay in a player's own part of the screen", 'Settings, as a dialog or a full page', 'Quit, pause and result cards', 'How to Play cards', 'Rows for stats and achievements', 'lazySkia, which loads Skia on the web only when it is needed'],
-    usage: `import { ConfirmDialog } from '@tastic/hud'
+    features: ["Menus and color pickers that stay in a player's own part of the screen", 'Dials or a list for the setup screen, from one description of the options', 'Ready buttons, and a question before quitting a match', "Settings: @rific/dialogs' page, with the rows only a game has", 'How to Play cards', 'Rows for stats and achievements'],
+    usage: `import { InlineColorPicker, ReadyButton, usePopoverHost } from '@tastic/hud'
 
-<ConfirmDialog
-  visible={asking}
-  icon='exit-run'
-  title='Quit Match?'
-  message="This match won't count."
-  confirmLabel='Quit'
-  cancelLabel='Keep Playing'
-  destructive
-  onConfirm={quit}
-  onCancel={() => setAsking(false)}
-/>`,
+// One host for each player, so one's open menu never closes the other's
+const host = usePopoverHost()
+
+<InlineColorPicker id='p1-color' host={host} value={color} onChange={setColor} dark={dark} />
+<ReadyButton color={color} ready={ready} onToggleReady={() => setReady(!ready)} />`,
     repo: 'React-Native-Hud'
   },
   {
@@ -118,7 +112,7 @@ const steps = distanceToNearestTarget({ x: 0, y: 0 }, grid, walls, new Set(['5,5
     icon: 'gesture-swipe',
     summary: 'Swipes, drags, flicks, keys and tilt, turned into moves',
     about: 'Turns what a player does into what the game needs to know. A swipe and a key press both come out as the same direction, so the rules never ask where a move came from.',
-    features: ['Swipes into up, down, left or right, with a dead zone', 'Keys for up to four people: WASD, arrows, IJKL and the number pad', 'Pull back or push to aim, with power', 'Flick to throw, by how fast the finger let go', 'A tap told apart from the start of a drag', 'Tilt (@tastic/input/tilt), which needs expo-sensors, not installed here'],
+    features: ['Swipes into up, down, left or right, with a dead zone', 'Keys for up to four people: WASD, arrows, IJKL and the number pad', 'Pull back or push to aim, with power', 'Flick to throw, by how fast the finger let go', 'A tap told apart from the start of a drag', 'A keyboard on the web, an iPad or a Mac (@tastic/input/keys)', 'Tilt (@tastic/input/tilt), which needs expo-sensors, not installed here', 'Tilt on a turned screen (@tastic/input/interface-orientation), which needs expo-screen-orientation too'],
     usage: `import { computeAimVector, KEY_SCHEMES, resolveKeyDirection, resolveSwipeDirection } from '@tastic/input'
 
 // Both are 'up', 'down', 'left', 'right' or null
@@ -215,7 +209,7 @@ const layout = useDualZoneLayout(orientationMode, p1OnRight, resolved, upsideDow
     icon: 'creation',
     summary: 'Fireworks, portals, gravity wells, pickups and rings',
     about: 'Effects and shapes that more than one game wants. Fireworks draws with SVG. The rest are Skia and take shared values, so they move without rendering again.',
-    features: ['Fireworks, for a win', 'Portals in three looks: vortex, rift and warp', 'A gravity well that pulls in or pushes out', 'Pickups, obstacles, goals and celebration rings', 'Rink markings and score wedges for hockey'],
+    features: ['Fireworks, for a win', 'Portals in three looks: vortex, rift and warp', 'A gravity well that pulls in or pushes out', 'Pickups, obstacles, goals and celebration rings'],
     usage: `import { Canvas } from '@shopify/react-native-skia'
 import { Fireworks } from '@tastic/sprites/fireworks'
 import { Portal, usePortalProgress } from '@tastic/sprites/portal'
@@ -254,31 +248,6 @@ function PlayingCard({ card, colors }) {
   <PlayingCard card={{ id: 'ah', suit: 'hearts', rank: 1, faceUp: true }} colors={colors} />
 </CardSizeProvider>`,
     repo: 'React-Native-Cards'
-  },
-  {
-    name: 'map',
-    title: 'Map',
-    icon: 'map-outline',
-    summary: 'True-size maps on MapLibre, moved by the game',
-    about: 'A map the game moves itself, on phones and the web. Shapes keep their real size and outline wherever they are dragged, which an ordinary flat map does not do.',
-    features: ['Light and dark styles, with a fallback offline', 'Shapes and lines drawn from props, or straight from the UI thread', 'A globe as well as a flat map', 'Pan and pinch about the fingers, and the scroll wheel', 'The geography math by itself, @tastic/map/geo'],
-    install: 'npx expo install @tastic/map @maplibre/maplibre-react-native maplibre-gl expo-asset expo-file-system',
-    usage: `import { featureColor, MapSurface, useMapStyle } from '@tastic/map'
-
-const mapStyle = useMapStyle(dark, background) // null until it has loaded
-const camera = useSharedValue(startCamera) // the map goes wherever this says
-
-{mapStyle && (
-  <MapSurface
-    mapStyle={mapStyle}
-    camera={camera}
-    startCamera={startCamera}
-    sources={sources}
-    width={width}
-    height={height}
-  />
-)}`,
-    repo: 'React-Native-Game-Map'
   },
   {
     name: 'shooter',

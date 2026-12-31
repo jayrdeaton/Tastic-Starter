@@ -6,7 +6,7 @@ A starter for Expo games on the `@tastic` packages, for iOS, Android and the web
 
 ## The Package Pages
 
-Home (`src/demos/PackageList.tsx`) lists the packages from `src/demos/packages.ts`, and each opens at `/packages/<name>`. An included package has a live example in `src/demos/live`. The four that aren't installed, [map](https://github.com/jayrdeaton/React-Native-Game-Map), [cards](https://github.com/jayrdeaton/React-Native-Cards), [wood](https://github.com/jayrdeaton/React-Native-Wood) and [shooter](https://github.com/jayrdeaton/React-Native-Game-Shooter), show how to install them instead. A test checks the list against `package.json`.
+Home (`src/demos/PackageList.tsx`) lists the packages from `src/demos/packages.ts`, and each opens at `/packages/<name>`. An included package has a live example in `src/demos/live`. The three that aren't installed, [cards](https://github.com/jayrdeaton/React-Native-Cards), [wood](https://github.com/jayrdeaton/React-Native-Wood) and [shooter](https://github.com/jayrdeaton/React-Native-Game-Shooter), show how to install them instead. A test checks the list against `package.json`.
 
 ## The Sample Games
 
@@ -63,7 +63,7 @@ src/
 
 ESLint stops a game from importing another, and `shared`, `hero`, `constants` and `demos` from importing any.
 
-**Skia on the web** loads a separate file first (`public/canvaskit.wasm`, which `npm install` puts there), so nothing the web loads at startup may import it. A component that draws with Skia gets a host beside it: `CourtHost.tsx` for native, and `CourtHost.web.tsx`, which loads it with `lazySkia`.
+**Skia on the web** loads a separate file first (`public/canvaskit.wasm`, which `npm install` puts there), so nothing the web loads at startup may import it. A component that draws with Skia gets a host beside it: `CourtHost.tsx` for native, and `CourtHost.web.tsx`, which loads it with `lazySkia` from [`@rific/skia`](https://github.com/jayrdeaton/React-Native-Skia).
 
 ### Adding a Setting
 
@@ -77,22 +77,24 @@ The shell uses most of these for you. Each one's README has the rest.
 | Package | What it's for |
 | --- | --- |
 | [`@tastic/shell`](https://github.com/jayrdeaton/React-Native-Game-Shell) | Every screen but the play screens, the store and the app's root |
-| [`@tastic/hud`](https://github.com/jayrdeaton/React-Native-Hud) | Dialogs, pickers, Settings, result cards and How to Play, and `lazySkia` for the web |
+| [`@tastic/hud`](https://github.com/jayrdeaton/React-Native-Hud) | Menus, pickers, dials, ready buttons, rows for stats, the games' Settings and How to Play |
 | [`@tastic/profile`](https://github.com/jayrdeaton/React-Native-Game-Profile) | Players: a name, a color and a tag for each |
 | [`@tastic/achievements`](https://github.com/jayrdeaton/React-Native-Game-Achievements) | Achievements and stats, kept for the device and for each player |
-| [`@tastic/core`](https://github.com/jayrdeaton/React-Native-Game-Core) | Vectors, the game loop, and pausing in the background |
-| [`@tastic/input`](https://github.com/jayrdeaton/React-Native-Game-Input) | Swipes, drags and keys. Tilt too (`@tastic/input/tilt`), which no sample uses: it needs `expo-sensors`, not installed here |
+| [`@tastic/core`](https://github.com/jayrdeaton/React-Native-Game-Core) | Vectors, the game loop, pausing in the background, and which way two players face |
+| [`@tastic/input`](https://github.com/jayrdeaton/React-Native-Game-Input) | Swipes, drags and keys, a keyboard on an iPad or a Mac too (`@tastic/input/keys`). Tilt as well (`@tastic/input/tilt`), which no sample uses: it needs `expo-sensors`, not installed here |
 | [`@tastic/physics`](https://github.com/jayrdeaton/React-Native-Game-Physics) | Collisions, bounces, friction and gravity wells |
 | [`@tastic/grid`](https://github.com/jayrdeaton/React-Native-Game-Grid) | Cells, neighbors and distances on a board |
 | [`@tastic/sprites`](https://github.com/jayrdeaton/React-Native-Sprites) | Fireworks, portals, pickups and rings |
 | [`@tastic/split-screen`](https://github.com/jayrdeaton/React-Native-Split-Screen) | A part of the screen for each of two to four players |
 | [`@tastic/edge-guard`](https://github.com/jayrdeaton/React-Native-Edge-Guard) | Keeps the system's edge swipes from ending a game |
 | [`@rific/feedback-press`](https://github.com/jayrdeaton/React-Native-Feedback-Press) | Buttons and settings rows with a sound and a buzz. ESLint stops you from using React Native's or Paper's own |
+| [`@rific/dialogs`](https://github.com/jayrdeaton/React-Native-Dialogs) | `ConfirmDialog`, the cards results are shown on, and the page Stats and Settings are |
+| [`@rific/skia`](https://github.com/jayrdeaton/React-Native-Skia) | `lazySkia`, which loads Skia on the web before anything draws with it |
 | [`@rific/auto-paper`](https://github.com/jayrdeaton/React-Native-Auto-Paper) | The theme, made from the seats' colors, light and dark |
 | [`@rific/scroll-view`](https://github.com/jayrdeaton/React-Native-Scroll-View) | `FadingScrollView`, the scrolling these pages use, from `@rific/scroll-view/fading`. The shell hands it what it needs. The rest of the package needs `react-native-keyboard-controller`, not installed here |
-| [`@rific/core`](https://github.com/jayrdeaton/React-Native-Core) | Saved settings (`createSettingsSlice`) and Keep Awake |
+| [`@rific/core`](https://github.com/jayrdeaton/React-Native-Core) | Saved settings (`createSettingsSlice`), Keep Awake, and whether this is a touch screen or a computer |
 | [`@rific/toaster`](https://github.com/jayrdeaton/React-Native-Toaster) | Toasts |
-| [`@rific/updater`](https://github.com/jayrdeaton/Expo-Updater) | Over-the-air updates |
+| [`@rific/updater`](https://github.com/jayrdeaton/Expo-Updater) | Over-the-air updates, and the toast that says one is ready (`@rific/updater/toast`), which the shell shows between games |
 | [`@rific/splash-gate`](https://github.com/jayrdeaton/Expo-Splash-Gate) | Holds the splash screen until the app is ready |
 | [`@rific/gestures`](https://github.com/jayrdeaton/React-Native-Gestures) | Swipe to dismiss, and pinch to zoom |
 | [`@rific/focus-chain`](https://github.com/jayrdeaton/React-Focus-Chain) | Moves from one text field to the next |

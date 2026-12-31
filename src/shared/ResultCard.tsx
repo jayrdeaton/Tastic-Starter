@@ -1,5 +1,5 @@
+import { DialogHeader, overlayActionStyles, OverlayBackdrop, OverlayCard, useOverlayCardColors } from '@rific/dialogs'
 import { Button } from '@rific/feedback-press'
-import { DialogHeader, overlayActionStyles, OverlayBackdrop, OverlayCard, useOverlayCardColors } from '@tastic/hud/chrome'
 import { safeBack } from '@tastic/shell'
 import { StyleSheet } from 'react-native'
 import { Text } from 'react-native-paper'

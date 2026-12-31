@@ -1,7 +1,7 @@
 import { useAutoPaperTheme } from '@rific/auto-paper'
+import { ScreenFrame } from '@rific/dialogs'
 import { IconButton } from '@rific/feedback-press'
 import { FadingScrollView } from '@rific/scroll-view/fading'
-import { ScreenFrame } from '@tastic/hud/chrome'
 import { safeBack } from '@tastic/shell'
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'

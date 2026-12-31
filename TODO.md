@@ -1,14 +1,5 @@
 # TODO
 
-## After the package round: imports, packages and README (Jay, 2026-12-30: yes)
-
-From the 2026-12-30 audit of the `@rific` and `@tastic` packages. `../React-Native-Hud/TODO.md` has the round and its order: this comes once those packages are out, and before the apps, which copy from here.
-
-- **`@rific/dialogs`** (new dependency): `src/shared/ResultCard.tsx`, `src/games/rally/PlayScreen.tsx` (`ConfirmDialog`), `src/demos/DemoPage.tsx` (`ScreenFrame`) and `src/demos/live/HudDemo.tsx` (`ConfirmDialog`).
-- **`@rific/skia-web`** (new dependency): `lazySkia` in `src/games/rally/components/CourtHost.web.tsx` and `src/demos/live/SkiaSpritesHost.web.tsx`.
-- **`src/demos/packages.ts`:** hud's page lists Settings and result cards and shows `ConfirmDialog`. Describe what's left there. Check the pages for core, input, physics and sprites against what each lost or gained.
-- **README and `.claude/CLAUDE.md`:** the "Installed Packages" table (add the two new ones, and fix the rows for hud, core and `@rific/updater`), "How It Fits Together" (`lazySkia`, line 66), and CLAUDE.md's "Skia on the web".
-
 ## Not checked yet (2026-12-30)
 
 - iOS: only a debug build on the simulator so far. Still to look at: Rally's touch zones with two people on one phone, haptics, and Edge Guard's page on a real phone.
