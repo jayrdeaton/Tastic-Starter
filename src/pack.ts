@@ -6,7 +6,7 @@ import { rally } from '@/games/rally'
 import { HeroTitle } from '@/hero/HeroTitle'
 import { packSettingsReducer, PackSettingsSections } from '@/shared/packSettings'
 
-// The pack: its identity and its games, in Home's order. Everything else (Home, the setup screens, profiles, stats, achievements,
+// The pack: its identity and its games, in Home's order. Everything else (a game's Home, the setup screens, profiles, stats, achievements,
 // Settings, How to Play) is @tastic/shell's, which reads what it needs from here.
 export const games: readonly GameDefinition[] = [lights, rally]
 
@@ -26,7 +26,7 @@ export const pack: PackDefinition = {
   reducers: { packSettings: packSettingsReducer },
   // Its web pages in search results and link previews
   seo: {
-    description: 'A starter for Expo games on the @tastic packages, with two small sample games to copy from.'
+    description: 'A starter for Expo games: every @tastic package on a page of its own, with an example to try, and two small games to copy from.'
   },
   otaVersion: release.otaVersion
 }

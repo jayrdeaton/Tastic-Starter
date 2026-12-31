@@ -1,15 +1,20 @@
 # Tastic Starter
 
-A starter for Expo games on the `@tastic` packages, for iOS, Android and the web. It has two small sample games to copy from, and everything around them: a home screen, setup screens, players, stats, achievements, settings and How to Play cards. For an app that isn't a game, start from [Rific-Starter](https://github.com/jayrdeaton/Rific-Starter).
+A starter for Expo games on the `@tastic` packages, for iOS, Android and the web. Its home screen lists every `@tastic` package, each with a page that says what it does, shows its code and has a small example to try. Two small sample games show the packages working together, with everything a game needs around them: setup screens, players, stats, achievements, settings and How to Play cards. For an app that isn't a game, start from [Rific-Starter](https://github.com/jayrdeaton/Rific-Starter).
 
-**Live demo:** [tastic.jaydeaton.com](https://tastic.jaydeaton.com), the web build of this app, with both games to play. Rally takes the mouse or keys on a computer, and touch on a phone.
+**Live demo:** [tastic.jaydeaton.com](https://tastic.jaydeaton.com), the web build of this app, with every package page and both games. Rally takes the mouse or keys on a computer, and touch on a phone.
+
+## The Package Pages
+
+Home (`src/demos/PackageList.tsx`) lists the packages from `src/demos/packages.ts`, and each opens at `/packages/<name>`. An included package has a live example in `src/demos/live`. The four that aren't installed, [map](https://github.com/jayrdeaton/React-Native-Game-Map), [cards](https://github.com/jayrdeaton/React-Native-Cards), [wood](https://github.com/jayrdeaton/React-Native-Wood) and [shooter](https://github.com/jayrdeaton/React-Native-Game-Shooter), show how to install them instead. A test checks the list against `package.json`.
 
 ## The Sample Games
 
+They're at the end of the home screen, under Working Together.
+
+
 - **Lights** (`src/games/lights`): one player, no clock. Press a light and it flips with its neighbors; turn them all off. Built from plain views and [`@tastic/grid`](https://github.com/jayrdeaton/React-Native-Game-Grid).
 - **Rally** (`src/games/rally`): two players in real time, the second a person or the CPU. A ball, two paddles, touch, mouse and keys. Drawn with Skia, with [`@tastic/physics`](https://github.com/jayrdeaton/React-Native-Game-Physics), [`@tastic/input`](https://github.com/jayrdeaton/React-Native-Game-Input) and [`@tastic/core`](https://github.com/jayrdeaton/React-Native-Game-Core)'s game loop.
-
-**Package Demos** on the home screen has pages for `@tastic/grid` and `@tastic/sprites`, and links to the packages that aren't installed here: [map](https://github.com/jayrdeaton/React-Native-Game-Map), [cards](https://github.com/jayrdeaton/React-Native-Cards), [wood](https://github.com/jayrdeaton/React-Native-Wood) and [shooter](https://github.com/jayrdeaton/React-Native-Game-Shooter).
 
 ## Getting Started
 
@@ -26,7 +31,7 @@ On a phone it needs a development build, since Expo Go has no edge guard. The we
 With Jay's `jrd` CLI, `jrd expo new --starter tastic` copies the last commit under the new game's name. By hand, copy the folder and replace `Tastic Starter`, `TasticStarter`, `Tastic-Starter`, `tastic-starter` and `tasticstarter`. Then:
 
 1. Set the wordmark, seat colors and web description in `src/pack.ts`. The wordmark's two words aren't replaced for you.
-2. Delete the demos: `src/demos`, `src/app/demos`, and the `DemosLink` in `src/hero/HeroTitle.tsx`.
+2. Give the game its own home screen: in `src/app/index.tsx`, put `<HomeScreen />` from `@tastic/shell` in place of `<PackageList />`. It draws the title from `src/hero`, the games and who's playing. Then delete the package pages: `src/demos`, `src/app/packages` and `src/__tests__/packages.test.ts`.
 3. Copy whichever sample is closer to your game to `src/games/<id>`, and rename its ids and store keys. List it in `src/pack.ts`, then delete the samples and their tests. Reword or replace the Show Score setting in `src/shared/packSettings.tsx`, which names them.
 4. Replace `src/hero/HeroTitle.tsx`, and the art in `assets/images`. `public/favicon.png` is `splash-dark.png` at 192 pixels.
 5. Run `eas init`, then `eas update:configure`.
@@ -41,11 +46,11 @@ src/
   app/          routes, each a line or two around one of the shell's screens
   games/<id>/   one folder for each game, and nothing else imports it
   shared/       what more than one game uses
-  hero/         the home screen's title
-  demos/        the package demos, to delete
+  hero/         the title on a game's home screen
+  demos/        the package list and pages, to delete
 ```
 
-[`@tastic/shell`](https://github.com/jayrdeaton/React-Native-Game-Shell) draws every screen but the play screens. A game hands it a `GameDefinition` (`index.ts`), and each part of that has its own file:
+[`@tastic/shell`](https://github.com/jayrdeaton/React-Native-Game-Shell) draws every screen but the play screens and this starter's package pages. A game hands it a `GameDefinition` (`index.ts`), and each part of that has its own file:
 
 | File | What it's for |
 | --- | --- |
@@ -84,6 +89,7 @@ The shell uses most of these for you. Each one's README has the rest.
 | [`@tastic/edge-guard`](https://github.com/jayrdeaton/React-Native-Edge-Guard) | Keeps the system's edge swipes from ending a game |
 | [`@rific/feedback-press`](https://github.com/jayrdeaton/React-Native-Feedback-Press) | Buttons and settings rows with a sound and a buzz. ESLint stops you from using React Native's or Paper's own |
 | [`@rific/auto-paper`](https://github.com/jayrdeaton/React-Native-Auto-Paper) | The theme, made from the seats' colors, light and dark |
+| [`@rific/scroll-view`](https://github.com/jayrdeaton/React-Native-Scroll-View) | `FadingScrollView`, the scrolling these pages use, from `@rific/scroll-view/fading`. The shell hands it what it needs. The rest of the package needs `react-native-keyboard-controller`, not installed here |
 | [`@rific/core`](https://github.com/jayrdeaton/React-Native-Core) | Saved settings (`createSettingsSlice`) and Keep Awake |
 | [`@rific/toaster`](https://github.com/jayrdeaton/React-Native-Toaster) | Toasts |
 | [`@rific/updater`](https://github.com/jayrdeaton/Expo-Updater) | Over-the-air updates |

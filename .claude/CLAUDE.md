@@ -4,14 +4,14 @@ This file provides guidance to Claude Code when working in this repository.
 
 # Tastic-Starter
 
-The starter new `@tastic` games are made from (`jrd expo new --starter tastic`), beside Rific-Starter for apps that aren't games. It's a thin pack on `@tastic/shell`, the same shape as the shipping packs (KeyTastic is the closest), with two small sample games. **What's here gets copied into every new game**, so a bug or a shortcut here spreads: keep it small, keep it current, and wire each package the way its README says.
+The starter new `@tastic` games are made from (`jrd expo new --starter tastic`), beside Rific-Starter for apps that aren't games. It's a thin pack on `@tastic/shell`, the same shape as the shipping packs (KeyTastic is the closest). **It's a showcase of the `@tastic` packages, laid out like Rific-Starter, not a game** (Jay, 2026-12-30): Home lists every package, and each opens a page that describes it with a small example. The two sample games come last on Home. **The two starters are siblings and should look it**: the centered title with the package name under it, dividers, 640-point column and package order (core, then by name) are all Rific-Starter's. **The scrolling is the games', not Rific-Starter's** (Jay, 2026-12-30): `src/demos/DemoPage.tsx` uses `FadingScrollView` from `@rific/scroll-view/fading` on the shell's screen color, with no bar, as Settings, Profiles and Stats do. Don't draw an imitation of `ScrollViewHeader`'s bar. Import only the `/fading` entry point: the main one needs `react-native-keyboard-controller`, which isn't installed. Change one starter's look and raise the same change for the other. **What's here gets copied into every new game**, so a bug or a shortcut here spreads: keep it small, keep it current, and wire each package the way its README says.
 
 **Expo has changed.** Read the exact versioned docs at https://docs.expo.dev/versions/v58.0.0/ before writing any code. This app is on SDK 58.
 
 ## Commands
 
 ```bash
-npm run verify       # lint, Jest (5 suites, 34 tests), tsc
+npm run verify       # lint, Jest (6 suites, 38 tests), tsc
 npm run lint         # run before finishing any task
 npm run doctor       # expo install --fix, then expo-doctor
 npm start            # dev server; .claude/launch.json runs the web one on 8132
@@ -23,7 +23,9 @@ npm start            # dev server; .claude/launch.json runs the web one on 8132
 
 - `src/pack.ts` is the registry: the pack's name, wordmark, seat colors, games and store. `@tastic/shell` draws every screen but the play screens from it, so a screen that looks wrong is usually the shell's to fix (`~/Developer/React-Native-Game-Shell`), not this app's.
 - `src/games/<id>/` is one game, handed over as a `GameDefinition` from its `index.ts`. **A game never imports another game, and `src/shared`, `src/hero`, `src/constants` and `src/demos` never import any.** `eslint.config.cjs` enforces both, reading the game folders from disk, so a new game is covered without a change.
-- `src/demos` holds the package demos and `src/app/demos` only their routes, so a new game deletes both folders and the `DemosLink` in `src/hero/HeroTitle.tsx`. Nothing else may come to depend on them.
+- `src/demos` holds Home's list (`PackageList`), the one page every package is drawn with (`PackagePage`), their words and code (`packages.ts`) and the live examples (`live/`). `src/app/packages` is only their route. A new game puts the shell's `<HomeScreen />` in `src/app/index.tsx` and deletes both folders and `packages.test.ts`, so nothing else may come to depend on them.
+- **When a package is added, dropped or changes its API**, update its entry in `src/demos/packages.ts`, its example in `src/demos/live` and the README's table. `packages.test.ts` checks the list against `package.json`, but nothing checks the `usage` text, so take it from the package's README. An example saves nothing on the device.
+- `src/hero/HeroTitle.tsx` isn't drawn by the starter itself, since its Home isn't the shell's. It's there for the game.
 - `src/shared/packSettings.tsx` is the sample of a setting for the whole pack (Show Score): a `createSettingsSlice` slice saved as `packSettings`, and its rows in Settings, handed to the shell in `src/pack.ts`. A game's own options stay in its `settings.ts` and on its setup screen.
 - Engines (`engine.ts`, `cpu.ts`) are plain functions with no React, and are what the tests cover. Random numbers are passed in, so tests can fix them.
 
@@ -54,6 +56,6 @@ The web build's home is `tastic.jaydeaton.com`, set up on 2026-12-29 the way Rif
 - The browser pane slows `requestAnimationFrame` to about 2 frames a second while it's hidden, so Rally looks frozen there. It isn't.
 - redux-persist logs "Error storing data ReferenceError: window is not defined" in the server's output while it renders pages. It's harmless, and the packs do the same.
 
-## State (2026-12-29)
+## State (2026-12-30)
 
-Checked in the browser pane at 375x812 and 1100x800, light and dark: both games start to finish against their result cards, two people at Rally on the keys, the quit dialog holding the match, stats, the demos, and a static export. Not run on iOS or Android yet.
+Checked in the browser pane at 375x812 and 1100x800, light and dark: both games start to finish against their result cards, two people at Rally on the keys, the quit dialog holding the match, stats and a static export. On 2026-12-30 a debug build ran on the `iPhone` simulator (Home, Settings, Rally against the CPU). Not run on Android yet.

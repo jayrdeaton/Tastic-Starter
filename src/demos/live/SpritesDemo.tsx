@@ -5,7 +5,7 @@ import { useIsFocused } from 'expo-router'
 import { useState } from 'react'
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
 
-import { DemoPage, DemoSection } from './DemoPage'
+import { DemoSection } from '../DemoPage'
 import { SkiaSpritesHost } from './SkiaSpritesHost'
 
 const HEIGHT = 180
@@ -26,7 +26,7 @@ export function SpritesDemo() {
   const frame = [styles.stage, { backgroundColor: colors.surfaceVariant }]
 
   return (
-    <DemoPage title='Sprites'>
+    <>
       <View onLayout={onLayout} />
       <DemoSection title='Fireworks' body='For a win. onBurst is there to add a sound or a buzz (@tastic/sprites/fireworks).'>
         <View style={frame}>{focused && <Fireworks colors={[colors.primary, colors.secondary, colors.tertiary]} dark={dark} />}</View>
@@ -66,7 +66,7 @@ export function SpritesDemo() {
           Celebrate
         </Button>
       </DemoSection>
-    </DemoPage>
+    </>
   )
 }
 
