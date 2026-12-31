@@ -3,6 +3,7 @@ import { Button } from '@rific/feedback-press'
 import { Linking, Platform, StyleSheet, View } from 'react-native'
 import { Divider, Surface, Text } from 'react-native-paper'
 
+import { API, type ApiGroup } from './api'
 import { DemoPage, DemoSection } from './DemoPage'
 import { LIVE } from './live'
 import type { PackageEntry } from './packages'
@@ -41,6 +42,16 @@ export function PackagePage({ entry }: { entry: PackageEntry }) {
           </View>
         ))}
       </DemoSection>
+      {API[name] && (
+        <>
+          <Divider />
+          <DemoSection title='API' body={`Everything it exports, from @tastic/${name} unless it says otherwise.`}>
+            {API[name].map((group) => (
+              <Api key={group.title} group={group} alone={API[name].length === 1} />
+            ))}
+          </DemoSection>
+        </>
+      )}
       <Divider />
       <DemoSection title='Usage'>
         <Code>{usage}</Code>
@@ -51,6 +62,39 @@ export function PackagePage({ entry }: { entry: PackageEntry }) {
         </Button>
       </View>
     </DemoPage>
+  )
+}
+
+/** A few exports that go together, as Rific Starter's package pages list theirs */
+function Api({ group: { title, entry, items }, alone }: { group: ApiGroup; alone: boolean }) {
+  const { colors } = useAutoPaperTheme()
+  return (
+    <View style={styles.api}>
+      {!alone && (
+        <View>
+          <Text variant='titleSmall' style={{ color: colors.onSurface }}>
+            {title}
+          </Text>
+          {entry && (
+            <Text selectable style={[styles.code, { color: colors.onSurfaceVariant }]}>
+              {entry}
+            </Text>
+          )}
+        </View>
+      )}
+      <Surface elevation={0} style={[styles.apiCard, { backgroundColor: colors.surfaceVariant }]}>
+        {items.map(({ names, text }, i) => (
+          <View key={names} style={[styles.apiItem, i > 0 && { borderTopColor: colors.outlineVariant, borderTopWidth: StyleSheet.hairlineWidth }]}>
+            <Text selectable style={[styles.code, { color: colors.onSurface }]}>
+              {names}
+            </Text>
+            <Text variant='bodySmall' style={{ color: colors.onSurfaceVariant }}>
+              {text}
+            </Text>
+          </View>
+        ))}
+      </Surface>
+    </View>
   )
 }
 
@@ -66,6 +110,9 @@ function Code({ children }: { children: string }) {
 }
 
 const styles = StyleSheet.create({
+  api: { gap: 8 },
+  apiCard: { borderRadius: 12 },
+  apiItem: { gap: 2, paddingHorizontal: 16, paddingVertical: 12 },
   code: { fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace', fontSize: 12, lineHeight: 20 },
   codeBlock: { borderRadius: 12, padding: 16 },
   feature: { flexDirection: 'row', gap: 10 },

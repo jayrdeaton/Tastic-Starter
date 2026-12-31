@@ -55,7 +55,7 @@ export function useLoadout(mode: RoundMode): GameLoadout {
   const randomize = useCallback(() => setSettings({ scoreToWin: pickRandom(SCORE_OPTIONS), ballSpeed: pickRandom(SPEED_OPTIONS), ...(vsCpu && { cpuLevel: pickRandom(CPU_OPTIONS) }) }), [vsCpu, setSettings])
   const reset = useCallback(() => setSettings({ scoreToWin: DEFAULT_SETTINGS.scoreToWin, ballSpeed: DEFAULT_SETTINGS.ballSpeed, ...(vsCpu && { cpuLevel: DEFAULT_SETTINGS.cpuLevel }) }), [vsCpu, setSettings])
 
-  // Draws nothing on a touch screen. Picking the other seat's keys swaps the two.
+  // Draws nothing on a touch screen. The other seat's keys are listed but can't be picked.
   const seatControl = useCallback<GameLoadout['seatControl']>((seat, host, { seatColor, mutedColor, dark }) => <ControlSchemePicker id={`rally-keys-${seat}`} host={host} value={controlScheme[seat]} onChange={(scheme) => setSettings({ controlScheme: assignSeatScheme(controlScheme, seat, scheme) })} options={KEY_OPTIONS} takenValue={vsCpu ? undefined : controlScheme[otherSeat(seat)]} accentColor={seatColor} mutedColor={mutedColor} dark={dark} />, [controlScheme, vsCpu, setSettings])
 
   const cpuDifficulty = useMemo(() => ({ value: cpuLevel, options: CPU_OPTIONS, onChange: (value: string) => setSettings({ cpuLevel: value as CpuLevel }) }), [cpuLevel, setSettings])

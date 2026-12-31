@@ -1,3 +1,4 @@
+import { useDialogAccent } from '@rific/dialogs'
 import { Button } from '@rific/feedback-press'
 import { ACHIEVEMENT_TIER_COLORS, applyResult, applyWinStreak, DEFAULT_OUTCOME_RECORD, DEFAULT_WIN_STREAK, evaluateUnlockedIds, getWinRate, type OutcomeRecord, type RoundResult, tieredFamily } from '@tastic/achievements'
 import { AchievementRow, LOCKED_BADGE_COLOR } from '@tastic/hud'
@@ -19,6 +20,7 @@ const CATALOG = tieredFamily<OutcomeRecord>({
 export function AchievementsDemo() {
   const [record, setRecord] = useState(DEFAULT_OUTCOME_RECORD)
   const [streak, setStreak] = useState(DEFAULT_WIN_STREAK)
+  const { fill, onFill } = useDialogAccent()
   const unlocked = evaluateUnlockedIds(CATALOG, record)
   const play = (result: RoundResult) => {
     setRecord((before) => applyResult(before, result))
@@ -28,7 +30,7 @@ export function AchievementsDemo() {
     <>
       <DemoText>Win a few. Nothing here is saved.</DemoText>
       <View style={styles.row}>
-        <Button mode='contained' onPress={() => play('win')}>
+        <Button mode='contained' buttonColor={fill} textColor={onFill} onPress={() => play('win')}>
           Win
         </Button>
         <Button mode='contained-tonal' onPress={() => play('loss')}>

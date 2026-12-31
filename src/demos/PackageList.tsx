@@ -1,4 +1,5 @@
 import { useAutoPaperTheme } from '@rific/auto-paper'
+import { useDialogAccent } from '@rific/dialogs'
 import { Button, Card } from '@rific/feedback-press'
 import { SettingsDialog } from '@tastic/shell'
 import { type Href, router } from 'expo-router'
@@ -63,9 +64,11 @@ interface LinkCardProps {
 }
 
 function LinkCard({ title, body, icon, action, onPress }: LinkCardProps) {
+  // The icon's circle is filled, so it's the color as picked rather than the theme's shade for text (src/pack.ts)
+  const { fill, onFill } = useDialogAccent()
   return (
     <Card mode='elevated' onPress={onPress} accessibilityLabel={`${title}. ${body}`}>
-      <Card.Title style={styles.cardTitle} title={title} titleVariant='labelLarge' subtitle={body} subtitleNumberOfLines={3} left={(props) => <Avatar.Icon {...props} icon={icon} size={40} />} />
+      <Card.Title style={styles.cardTitle} title={title} titleVariant='labelLarge' subtitle={body} subtitleNumberOfLines={3} left={(props) => <Avatar.Icon {...props} icon={icon} size={40} color={onFill} style={{ backgroundColor: fill }} />} />
       <Card.Actions>
         <Button compact accessibilityLabel={`${action}: ${title}`} onPress={onPress}>
           {action}

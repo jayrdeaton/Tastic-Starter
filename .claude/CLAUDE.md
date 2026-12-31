@@ -11,7 +11,7 @@ The starter new `@tastic` games are made from (`jrd expo new --starter tastic`),
 ## Commands
 
 ```bash
-npm run verify       # lint, Jest (6 suites, 38 tests), tsc
+npm run verify       # lint, Jest (7 suites, 52 tests), tsc
 npm run lint         # run before finishing any task
 npm run doctor       # expo install --fix, then expo-doctor
 npm start            # dev server; .claude/launch.json runs the web one on 8132
@@ -23,10 +23,11 @@ npm start            # dev server; .claude/launch.json runs the web one on 8132
 
 - `src/pack.ts` is the registry: the pack's name, wordmark, seat colors, games and store. `@tastic/shell` draws every screen but the play screens from it, so a screen that looks wrong is usually the shell's to fix (`~/Developer/React-Native-Game-Shell`), not this app's.
 - `src/games/<id>/` is one game, handed over as a `GameDefinition` from its `index.ts`. **A game never imports another game, and `src/shared`, `src/hero`, `src/constants` and `src/demos` never import any.** `eslint.config.cjs` enforces both, reading the game folders from disk, so a new game is covered without a change.
-- `src/demos` holds Home's list (`PackageList`), the one page every package is drawn with (`PackagePage`), their words and code (`packages.ts`) and the live examples (`live/`). `src/app/packages` is only their route. A new game puts the shell's `<HomeScreen />` in `src/app/index.tsx` and deletes both folders and `packages.test.ts`, so nothing else may come to depend on them.
-- **When a package is added, dropped or changes its API**, update its entry in `src/demos/packages.ts`, its example in `src/demos/live` and the README's table. `packages.test.ts` checks the list against `package.json`, but nothing checks the `usage` text, so take it from the package's README. An example saves nothing on the device.
+- `src/demos` holds Home's list (`PackageList`), the one page every package is drawn with (`PackagePage`), their words and code (`packages.ts`), everything each one exports (`api.ts`) and the live examples (`live/`). `src/app/packages` is only their route. A new game puts the shell's `<HomeScreen />` in `src/app/index.tsx` and deletes both folders and `packages.test.ts`, so nothing else may come to depend on them.
+- **When a package is added, dropped or changes its API**, update its entry in `src/demos/packages.ts`, its exports in `src/demos/api.ts`, its example in `src/demos/live` and the README's table. `packages.test.ts` checks the list against `package.json` and `api.ts` against each package's built files (so it fails on a new export until it's listed), but nothing checks the `usage` text, so take it from the package's README. An example saves nothing on the device.
 - `src/hero/HeroTitle.tsx` isn't drawn by the starter itself, since its Home isn't the shell's. It's there for the game.
 - `src/shared/packSettings.tsx` is the sample of a setting for the whole pack (Show Score): a `createSettingsSlice` slice saved as `packSettings`, and its rows in Settings, handed to the shell in `src/pack.ts`. A game's own options stay in its `settings.ts` and on its setup screen.
+- **Colors: text from the theme, fills as picked** (2026-12-31). The theme's colors are its text too, so `src/pack.ts` passes auto-paper's `readableTone`: a yellow player's `Done` was 1.4:1 on white. What's *filled* with a player's color (a paddle, a light, a solid button) takes it as picked, from `usePickedColors` (`src/shared/pickedColors.ts`) or, for a button and its label, `useDialogAccent`, which `src/providers.tsx` feeds: Jay called the darker yellow "a mustard color instead of my selected yellow". **Keep `seatTheme` beside `paletteTone`**: without it the shell reads the seats' colors back from the theme and saves the darker shade as the player's pick. `colors.test.tsx` covers all three.
 - Engines (`engine.ts`, `cpu.ts`) are plain functions with no React, and are what the tests cover. Random numbers are passed in, so tests can fix them.
 
 ## The two samples
@@ -56,8 +57,9 @@ The web build's home is `tastic.jaydeaton.com`, set up on 2026-12-29 the way Rif
 - The browser pane slows `requestAnimationFrame` to about 2 frames a second while it's hidden, so Rally looks frozen there. It isn't.
 - redux-persist logs "Error storing data ReferenceError: window is not defined" in the server's output while it renders pages. It's harmless, and the packs do the same.
 
-## State (2026-12-30)
+## State (2026-12-31)
 
-Checked in the browser pane at 375x812 and 1100x800, light and dark: both games start to finish against their result cards, two people at Rally on the keys, the quit dialog holding the match, stats and a static export. On 2026-12-30 a debug build ran on the `iPhone` simulator (Home, Settings, Rally against the CPU). Not run on Android yet.
+Every page and every button was pressed on the web (375x812 to 1280x800, light and dark), the `iPhone` simulator and the Android emulator, and every page looked at on the `iPad` simulator. Lights was played to its result card and Rally through its quit question to a finished match, on all three. `TODO.md` has what's left, which needs a real phone.
 
-The package round reached it the same day (`../React-Native-Hud/TODO.md`): dialogs and `lazySkia` come from `@rific/dialogs` and `@rific/skia`, the map's page went to Rific-Starter with its new name, and hud's demo shows two color pickers open at once. Checked again on the web, both sizes and both modes: the pages that changed, and Rally through its quit question to its result card.
+- A link opened from outside in the middle of a match (`tasticstarter://stats`) leaves the match's Paused question on top of the page it opens. Nothing in the app leads there, and the shell is where a fix would go.
+- The helpers that press everything are in `~/.claude/rounds/tools` (`crawl.js` for the web, `droid.py` for Android, `iphone.py` for the simulators).

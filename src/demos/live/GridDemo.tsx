@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native'
 import { Text } from 'react-native-paper'
 
 const GRID = { cols: 9, rows: 7 }
-const CELLS: readonly GridCell[] = Array.from({ length: GRID.cols * GRID.rows }, (_, i) => ({ x: i % GRID.cols, y: Math.floor(i / GRID.cols) }))
+const ROWS: readonly (readonly GridCell[])[] = Array.from({ length: GRID.rows }, (_, y) => Array.from({ length: GRID.cols }, (_, x) => ({ x, y })))
 const START: GridCell = { x: 1, y: 3 }
 const WALLS = ['4,1', '4,2', '4,3', '4,4']
 
@@ -43,31 +43,37 @@ export function GridDemo() {
         ]}
       />
       <View style={styles.grid}>
-        {CELLS.map((cell) => {
-          const key = cellKey(cell)
-          const wall = walls.has(key)
-          const isStart = key === cellKey(start)
-          const steps = wall ? null : distanceToNearestTarget(cell, GRID, walls, new Set([cellKey(start)]))
-          const text = isStart ? 'Start' : wall ? 'Wall' : steps === null ? 'Cut off' : `${steps} ${steps === 1 ? 'step' : 'steps'}`
-          return (
-            <Pressable key={key} onPress={() => onPress(cell)} accessibilityRole='button' accessibilityLabel={`Column ${cell.x + 1}, row ${cell.y + 1}: ${text}`} style={[styles.cell, { backgroundColor: isStart ? colors.primary : wall ? colors.outline : colors.surfaceVariant }]}>
-              {!wall && (
-                <Text variant='labelMedium' style={{ color: isStart ? colors.onPrimary : colors.onSurfaceVariant }}>
-                  {isStart ? 0 : (steps ?? '')}
-                </Text>
-              )}
-            </Pressable>
-          )
-        })}
+        {ROWS.map((row, y) => (
+          <View key={y} style={styles.row}>
+            {row.map((cell) => {
+              const key = cellKey(cell)
+              const wall = walls.has(key)
+              const isStart = key === cellKey(start)
+              const steps = wall ? null : distanceToNearestTarget(cell, GRID, walls, new Set([cellKey(start)]))
+              const text = isStart ? 'Start' : wall ? 'Wall' : steps === null ? 'Cut off' : `${steps} ${steps === 1 ? 'step' : 'steps'}`
+              return (
+                <Pressable key={key} onPress={() => onPress(cell)} accessibilityRole='button' accessibilityLabel={`Column ${cell.x + 1}, row ${cell.y + 1}: ${text}`} style={[styles.cell, { backgroundColor: isStart ? colors.primary : wall ? colors.outline : colors.surfaceVariant }]}>
+                  {!wall && (
+                    <Text variant='labelMedium' style={{ color: isStart ? colors.onPrimary : colors.onSurfaceVariant }}>
+                      {isStart ? 0 : (steps ?? '')}
+                    </Text>
+                  )}
+                </Pressable>
+              )
+            })}
+          </View>
+        ))}
       </View>
       <Text variant='bodyMedium' style={{ color: colors.onSurface }}>
-        {`${countReachableCells(start, GRID, walls)} of ${CELLS.length} cells can be reached (countReachableCells).`}
+        {`${countReachableCells(start, GRID, walls)} of ${GRID.cols * GRID.rows} cells can be reached (countReachableCells).`}
       </Text>
     </>
   )
 }
 
 const styles = StyleSheet.create({
-  cell: { alignItems: 'center', aspectRatio: 1, borderRadius: 6, justifyContent: 'center', width: `${100 / GRID.cols - 1}%` },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: '1%', rowGap: 4 }
+  // Rows of equal cells, not one wrapping row with widths in percent: iOS squashes those
+  cell: { alignItems: 'center', aspectRatio: 1, borderRadius: 6, flex: 1, justifyContent: 'center' },
+  grid: { gap: 4 },
+  row: { flexDirection: 'row', gap: 4 }
 })

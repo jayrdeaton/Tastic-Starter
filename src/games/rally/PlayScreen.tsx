@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useDispatch } from 'react-redux'
 
 import { usePackSettings } from '@/shared/packSettings'
+import { usePickedColors } from '@/shared/pickedColors'
 import { ResultCard } from '@/shared/ResultCard'
 import { useScreenColor } from '@/shared/useScreenColor'
 
@@ -24,6 +25,7 @@ const MARGIN = 12
 export default function PlayScreen() {
   const dispatch = useDispatch()
   const { colors } = useAutoPaperTheme()
+  const picked = usePickedColors()
   const screenColor = useScreenColor()
   const { width, height } = useWindowDimensions()
   const insets = useSafeAreaInsets()
@@ -65,8 +67,9 @@ export default function PlayScreen() {
   const left = (width - COURT.width * scale) / 2
   const slide = useCallback((seat: Seat, x: number) => slideTo(seat, (x - left) / scale), [slideTo, left, scale])
 
-  // The theme is made from both seats' colors, so its primary and secondary are theirs
-  const seatColors = { 1: colors.primary, 2: colors.secondary }
+  // The paddles and the winner's trophy are in the players' colors as picked. A score is text, so it's in the theme's, which is made from
+  // the same two (its primary and secondary) in a shade that reads.
+  const seatColors = { 1: picked.primary, 2: picked.secondary }
   const nameOf = (seat: Seat) => (seat === 2 && cpuLevel ? 'CPU' : (profiles.find(({ id }) => id === lastSelected[seat])?.name ?? `Player ${seat}`))
   const zoneLabel = (seat: Seat) => `${nameOf(seat)}: ${scores[seat]}. Drag to slide the paddle.`
   // Two people at a phone or a tablet sit at either end of it, so the far one's score faces them
@@ -79,12 +82,12 @@ export default function PlayScreen() {
       <View style={StyleSheet.absoluteFill}>
         {seats.length === 2 && (
           <PaddleZone enabled={!paused && winner === null} followsMouse={false} onSlide={(x) => slide(2, x)} label={zoneLabel(2)}>
-            {showScore && <Score seat={2} value={scores[2]} color={seatColors[2]} turned={faceToFace} />}
+            {showScore && <Score seat={2} value={scores[2]} color={colors.secondary} turned={faceToFace} />}
           </PaddleZone>
         )}
         <PaddleZone enabled={!paused && winner === null} followsMouse={atComputer && seats.length === 1} onSlide={(x) => slide(1, x)} label={zoneLabel(1)}>
-          {showScore && seats.length === 1 && <Score seat={2} value={scores[2]} color={seatColors[2]} />}
-          {showScore && <Score seat={1} value={scores[1]} color={seatColors[1]} />}
+          {showScore && seats.length === 1 && <Score seat={2} value={scores[2]} color={colors.secondary} />}
+          {showScore && <Score seat={1} value={scores[1]} color={colors.primary} />}
         </PaddleZone>
       </View>
       {winner && <ResultCard icon='trophy-outline' title={`${nameOf(winner)} Wins`} color={seatColors[winner]} lines={[`${scores[1]} to ${scores[2]}`, `Longest rally: ${longestRally}`]} againLabel='Play Again' onAgain={restart} />}

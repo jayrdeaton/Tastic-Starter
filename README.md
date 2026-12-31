@@ -6,7 +6,7 @@ A starter for Expo games on the `@tastic` packages, for iOS, Android and the web
 
 ## The Package Pages
 
-Home (`src/demos/PackageList.tsx`) lists the packages from `src/demos/packages.ts`, and each opens at `/packages/<name>`. An included package has a live example in `src/demos/live`. The three that aren't installed, [cards](https://github.com/jayrdeaton/React-Native-Cards), [wood](https://github.com/jayrdeaton/React-Native-Wood) and [shooter](https://github.com/jayrdeaton/React-Native-Game-Shooter), show how to install them instead. A test checks the list against `package.json`.
+Home (`src/demos/PackageList.tsx`) lists the packages from `src/demos/packages.ts`, and each opens at `/packages/<name>`. An included package has a live example in `src/demos/live`. The three that aren't installed, [cards](https://github.com/jayrdeaton/React-Native-Cards), [wood](https://github.com/jayrdeaton/React-Native-Wood) and [shooter](https://github.com/jayrdeaton/React-Native-Game-Shooter), show how to install them instead. Each included package's page also lists everything it exports, from `src/demos/api.ts`. A test checks both lists against what's installed, so it fails when an update adds or drops an export, until the list says so.
 
 ## The Sample Games
 
@@ -45,10 +45,13 @@ src/
   pack.ts       the pack: its name, colors and games. Read this first.
   app/          routes, each a line or two around one of the shell's screens
   games/<id>/   one folder for each game, and nothing else imports it
+  providers.tsx the pack's own context around every screen
   shared/       what more than one game uses
   hero/         the title on a game's home screen
   demos/        the package list and pages, to delete
 ```
+
+A player can pick any color, and yellow lettering can't be read on white. So the theme's `primary` and `secondary` are for text: `paletteTone` in `src/pack.ts` draws a pale one darker in light mode, and a deep one lighter in dark mode. For what's filled with a player's color (a paddle, a light), use `usePickedColors()` from `src/shared/pickedColors.ts`, which has it as they picked it. For a solid button, `useDialogAccent()` from `@rific/dialogs` has it with a label color that reads on it.
 
 [`@tastic/shell`](https://github.com/jayrdeaton/React-Native-Game-Shell) draws every screen but the play screens and this starter's package pages. A game hands it a `GameDefinition` (`index.ts`), and each part of that has its own file:
 
