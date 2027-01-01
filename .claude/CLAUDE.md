@@ -43,6 +43,7 @@ They're here to be read and copied, so each shows one kind of game and no more:
 - **Saved names.** The `keyPrefix`, each game's store keys and achievement ids are saved on players' devices. `store.test.ts` pins them. A new game renames them before its first release, never after.
 - **Stats.** `addFor` (`src/shared/stats.ts`) counts a game once for the device and once for each profile that played. The device's bucket counts every game, with or without a profile.
 - **Don't mount a React Native `StatusBar`.** The shell sets it per screen (`UIViewControllerBasedStatusBarAppearance` is on).
+- **Keep `src/app/+not-found.tsx`** in a new game: without it a wrong address shows Expo Router's own plain page.
 - **Typed routes are off**, so `src/__tests__/app/routes.test.ts` checks every route written as a string in `src`.
 - **The starter's name** is only ever written `Tastic Starter`, `TasticStarter`, `Tastic-Starter`, `tastic-starter` or `tasticstarter`, the forms `jrd expo new` replaces. The wordmark's two words in `src/pack.ts` aren't replaced; the README says so.
 - **No EAS project in `app.json`, on purpose**, so a new game can't send a build or an update to this one's. `eas init` adds the game's own.

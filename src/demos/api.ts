@@ -359,6 +359,7 @@ export const API: Readonly<Record<string, readonly ApiGroup[]>> = {
         { names: 'ProfilesRoute, EditProfileRoute, ProfilesProvider', text: 'Everyone, one player, and what both read.' },
         { names: 'StatsScreen, Staged', text: 'Stats and achievements, and the way it draws a long page a few parts at a time.' },
         { names: 'SettingsDialog', text: 'Settings, as a page.' },
+        { names: 'NotFoundScreen', text: 'For an address that is not a page: it says so, with a way Home.' },
         { names: 'safeBack', text: "@rific/core's: back, or Home when there is nothing to go back to." }
       ]
     },
