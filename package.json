@@ -1,6 +1,6 @@
 {
   "name": "tastic-starter",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "A starter for Expo games on the @tastic packages: the shell every game shares, two small sample games to copy from, and a folder of demos to delete.",
   "type": "commonjs",
