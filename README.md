@@ -68,6 +68,14 @@ ESLint stops a game from importing another, and `shared`, `hero`, `constants` an
 
 **Skia on the web** loads a separate file first (`public/canvaskit.wasm`, which `npm install` puts there), so nothing the web loads at startup may import it. A component that draws with Skia gets a host beside it: `CourtHost.tsx` for native, and `CourtHost.web.tsx`, which loads it with `lazySkia` from [`@rific/skia`](https://github.com/jayrdeaton/React-Native-Skia).
 
+### Icons on the Web
+
+The web version draws its icons from a small font of just the ones in use, `assets/fonts/icons.woff2`, made by [`@infinitetoken/metro-config`](https://github.com/infinitetoken/metro-config). iPhone and Android have the full set. When you add an icon, or update a package that did, a test fails until you make the font again:
+
+```bash
+npm run icon-font
+```
+
 ### Adding a Setting
 
 - **For one game** (a board's size, the ball's speed): add it to the game's `settings.ts`, and its control to `useLoadout.tsx`. It shows on the setup screen, and each player keeps their own.

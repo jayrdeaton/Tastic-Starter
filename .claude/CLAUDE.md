@@ -11,7 +11,7 @@ The starter new `@tastic` games are made from (`jrd expo new --starter tastic`),
 ## Commands
 
 ```bash
-npm run verify       # lint, Jest (7 suites, 52 tests), tsc
+npm run verify       # lint, Jest (8 suites, 53 tests), tsc
 npm run lint         # run before finishing any task
 npm run doctor       # expo install --fix, then expo-doctor
 npm start            # dev server; .claude/launch.json runs the web one on 8132
@@ -40,6 +40,7 @@ They're here to be read and copied, so each shows one kind of game and no more:
 ## Rules that break things quietly
 
 - **Skia on the web.** CanvasKit loads after the page, so nothing the web loads at startup may import `@shopify/react-native-skia`. A Skia component gets a host pair: `CourtHost.tsx` for native, `CourtHost.web.tsx` through `lazySkia` (`@rific/skia`).
+- **The web draws its icons from `assets/fonts/icons.woff2`,** a font of just the ones in use, in place of the full 573 KB one (2027-01-01). `metro.config.js` swaps it in with `withIconFont` from `@infinitetoken/metro-config`. A new icon, or a package update that brings one, fails `iconFont.test.ts` until you run `npm run icon-font` and keep both files it writes. Write icon names out whole: one put together as the app runs is found only as `` `arrow-${way}-bold` `` or `` `${name}-outline` ``. iPhone and Android have the full font.
 - **Saved names.** The `keyPrefix`, each game's store keys and achievement ids are saved on players' devices. `store.test.ts` pins them. A new game renames them before its first release, never after.
 - **Stats.** `addFor` (`src/shared/stats.ts`) counts a game once for the device and once for each profile that played. The device's bucket counts every game, with or without a profile.
 - **Don't mount a React Native `StatusBar`.** The shell sets it per screen (`UIViewControllerBasedStatusBarAppearance` is on).
